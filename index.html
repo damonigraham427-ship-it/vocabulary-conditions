@@ -26,12 +26,10 @@
 <section class="pamphlet-page active" data-page="environment" id="page-environment" role="tabpanel" aria-label="Vocabulary">
   <div class="environment" data-environment="vocabulary">
 <h2>Conditions and clinical findings</h2>
-<details class="emt-tab" id="baseline-reference">
-<summary><span class="plus" aria-hidden="true">+</span> Baseline</summary>
 <label for="baseline-search">Find a term or definition</label>
 <input id="baseline-search" type="search" placeholder="Search all entries" style="display:block;box-sizing:border-box;width:100%;margin:.25rem 0 .7rem;padding:.5rem">
 <p id="baseline-count" aria-live="polite">43 entries</p>
-<details class="emt-step baseline-group" id="baseline-group-2"><summary><span class="plus" aria-hidden="true">+</span> Conditions and clinical findings (43)</summary><table class="baseline-table" aria-label="Conditions and clinical findings"><thead><tr><th scope="col">Worksheet entry</th><th scope="col">Medical or EMS meaning</th></tr></thead><tbody>
+<table class="baseline-table" aria-label="Conditions and clinical findings"><thead><tr><th scope="col">Worksheet entry</th><th scope="col">Medical or EMS meaning</th></tr></thead><tbody>
 <tr><th scope="row">Abrasion</th><td>A superficial scrape that removes or damages the outer layer of skin.</td></tr>
 <tr><th scope="row">Bradycardia</th><td>A heart rate slower than expected for the patient&#x27;s age and situation.</td></tr>
 <tr><th scope="row">Bradypnea</th><td>A breathing rate slower than expected for the patient&#x27;s age and situation.</td></tr>
@@ -75,33 +73,20 @@
 <tr><th scope="row">Thrombus</th><td>A blood clot formed in place in a blood vessel or the heart.</td></tr>
 <tr><th scope="row">TIA</th><td>Transient ischemic attack: temporary neurologic dysfunction from focal ischemia without acute infarction.</td></tr>
 <tr><th scope="row">Wheezing</th><td>A usually high-pitched, musical breath sound from narrowed airways, often heard during exhalation.</td></tr>
-</tbody></table></details>
-</details>
+</tbody></table>
 <script>
 (function () {
   var search = document.getElementById('baseline-search');
-  var groups = document.querySelectorAll('#baseline-reference .baseline-group');
   var count = document.getElementById('baseline-count');
-  var expandedBeforeSearch = null;
+  var rows = document.querySelectorAll('.baseline-table tbody tr');
   search.addEventListener('input', function () {
     var query = search.value.trim().toLowerCase();
     var total = 0;
-    if (query && !expandedBeforeSearch) {
-      expandedBeforeSearch = Array.from(groups, function (group) { return group.open; });
-    }
-    groups.forEach(function (group, i) {
-      var matches = 0;
-      group.querySelectorAll('tbody tr').forEach(function (row) {
-        var visible = row.textContent.toLowerCase().includes(query);
-        row.hidden = !visible;
-        if (visible) matches++;
-      });
-      group.hidden = !matches;
-      if (query) group.open = !!matches;
-      else if (expandedBeforeSearch) group.open = expandedBeforeSearch[i];
-      total += matches;
+    rows.forEach(function (row) {
+      var visible = row.textContent.toLowerCase().includes(query);
+      row.hidden = !visible;
+      if (visible) total++;
     });
-    if (!query) expandedBeforeSearch = null;
     count.textContent = total + (total === 1 ? ' entry' : ' entries');
   });
 })();
